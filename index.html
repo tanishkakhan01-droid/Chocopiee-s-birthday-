@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Chocopiee 🤎</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: #1a0f0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Playfair Display', serif;
+  transition: background 1.5s ease;
+}
+
+body.lit {
+  background: #3b2a1a;
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ivory 1px, transparent 1px),
+    radial-gradient(gold 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.9;
+  animation: twinkle 3s infinite alternate;
+  transition: opacity 2s ease;
+}
+
+body.lit .sparkles {
+  opacity: 0.25;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.card {
+  background: #f6f1e7;
+  width: 90%;
+  max-width: 650px;
+  padding: 45px 35px;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(255, 220, 160, 0.6);
+  position: relative;
+  filter: brightness(0.85);
+  transition: filter 2s ease;
+}
+
+body.lit .card {
+  filter: brightness(1);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(120,80,50,0.05),
+      rgba(120,80,50,0.05) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  border-radius: 8px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: maroon;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #5a3a2a;
+  margin-bottom: 30px;
+}
+
+p {
+  color: #3a2416;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.signature {
+  margin-top: 25px;
+  font-style: italic;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: maroon;
+  color: ivory;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(120,0,0,0.6);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.teddy {
+  position: absolute;
+  width: 80px;
+  bottom: -25px;
+  right: -20px;
+  opacity: 0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<div class="card">
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <h1>Happy Birthday</h1>
+    <div class="subtitle">my chocopiee 🤎</div>
+    <p>
+      Before anything else…  
+      turn the lights on.
+    </p>
+    <button onclick="turnLights()">Turn the lights on ✨</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <h1>07 January</h1>
+    <p>
+      The day the world quietly became softer.  
+      The day you arrived.
+    </p>
+
+    <p>
+      Loving you from a distance was never hard,  
+      because you were never far from my heart.
+    </p>
+
+    <img class="teddy" src="https://i.imgur.com/3XjQZ9N.png" alt="teddy">
+
+    <button onclick="nextPage(3)">Next 🤎</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <h1>For You</h1>
+    <p>
+      Dear Bhavika,
+      <br><br>
+      You are my calm on loud days,  
+      my smile when I don’t even notice it forming.
+      <br><br>
+      Even miles away, you feel like home.  
+      And I hope today you feel wrapped in love,
+      the way you wrap my heart so gently every day.
+    </p>
+
+    <p class="signature">
+      Always yours,<br>
+      — your bubu
+    </p>
+
+    <img class="teddy" src="https://i.imgur.com/3XjQZ9N.png" alt="teddy">
+  </div>
+
+</div>
+
+<script>
+function turnLights() {
+  document.body.classList.add("lit");
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function nextPage(num) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + num).classList.add("active");
+}
+</script>
+
+</body>
+</html>
